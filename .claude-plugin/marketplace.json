@@ -7,11 +7,7 @@
   "plugins": [
     {
       "name": "development-tools",
-      "source": {
-        "source": "github",
-        "repo": "hughdw/cc-dev-plugin"
-      },
-      "description": "Development tools"
+      "source": "./plugins/development-tools"
     }
   ]
 }
