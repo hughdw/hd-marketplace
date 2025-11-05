@@ -1,0 +1,17 @@
+{
+  "name": "hd-dev-tools",
+  "owner": {
+    "name": "DevTools Team",
+    "email": "whdstyle@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "development-tools",
+      "source": {
+        "source": "github",
+        "repo": "hughdw/cc-dev-plugin"
+      },
+      "description": "Development tools"
+    }
+  ]
+}
