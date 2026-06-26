@@ -1,0 +1,12 @@
+{
+  "run": "typescript-recursive-conditional-type-with_skill",
+  "expectations": [
+    {"text": "template_compliance: 输出使用结构化模板", "passed": true, "evidence": "三个条目均严格使用标准模板，七个字段完整"},
+    {"text": "summary_table: 末尾包含总览表", "passed": true, "evidence": "末尾总览表包含 3 个条目，五个字段完整"},
+    {"text": "three_iterations_tracked: 记录了三次修正迭代", "passed": true, "evidence": "第一个条目用表格清晰记录了三阶段修正：object→Record→四分支→ReadonlyArray"},
+    {"text": "final_solution_correct: 最终方案正确", "passed": true, "evidence": "最终方案正确使用 Primitive/Function/Array/Object 四分支 + ReadonlyArray"},
+    {"text": "order_requirement_noted: 记录了分支检查顺序", "passed": true, "evidence": "明确记录了 primitive→function→array→object 的检查顺序及其原因"},
+    {"text": "chinese_output: 输出语言为中文", "passed": true, "evidence": "全文中文，技术术语保留英文原名"}
+  ],
+  "pass_rate": 1.0
+}

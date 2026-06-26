@@ -1,0 +1,44 @@
+{
+  "skill_name": "knowledge-extract",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Docker 容器启动失败排查对话——涉及 volume 挂载 UID 不匹配和容器内 localhost 指向两个独立问题",
+      "assertions": [
+        {"name": "template_compliance", "description": "输出使用结构化模板"},
+        {"name": "summary_table", "description": "末尾包含总览表"},
+        {"name": "correct_problem_count", "description": "正确识别 2 个独立问题"},
+        {"name": "correction_tracking", "description": "记录答案修正过程"},
+        {"name": "chinese_output", "description": "输出语言为中文"},
+        {"name": "no_chat_transcript", "description": "重写而非照抄原对话"}
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "TypeScript ts(2589) 递归类型报错排查对话——初始方案失败、修正迭代、最终方案的完整过程",
+      "assertions": [
+        {"name": "template_compliance", "description": "输出使用结构化模板"},
+        {"name": "summary_table", "description": "末尾包含总览表"},
+        {"name": "three_iterations_tracked", "description": "记录三次修正迭代"},
+        {"name": "final_solution_correct", "description": "最终方案正确"},
+        {"name": "order_requirement_noted", "description": "记录了分支检查顺序要求"},
+        {"name": "chinese_output", "description": "输出语言为中文"}
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "PostgreSQL 慢查询优化对话——LEFT JOIN 退化、索引选择、子查询预聚合优化，附带一个未深入的 Django N+1 问题",
+      "assertions": [
+        {"name": "template_compliance", "description": "输出使用结构化模板"},
+        {"name": "summary_table", "description": "末尾包含总览表"},
+        {"name": "insufficient_info_marked", "description": "信息不足的内容被正确标记"},
+        {"name": "subquery_optimization_detailed", "description": "有清晰的性能对比"},
+        {"name": "left_join_degradation_explained", "description": "LEFT JOIN 退化被正确解释"},
+        {"name": "chinese_output", "description": "输出语言为中文"}
+      ],
+      "files": []
+    }
+  ]
+}

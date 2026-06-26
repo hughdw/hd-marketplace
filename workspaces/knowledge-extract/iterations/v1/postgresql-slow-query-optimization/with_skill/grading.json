@@ -1,0 +1,12 @@
+{
+  "run": "postgresql-slow-query-optimization-with_skill",
+  "expectations": [
+    {"text": "template_compliance: 输出使用结构化模板", "passed": true, "evidence": "三个条目均使用标准七字段模板"},
+    {"text": "summary_table: 末尾包含总览表", "passed": true, "evidence": "末尾总览表包含 3 个条目，Django 条目标记为部分沉淀"},
+    {"text": "insufficient_info_marked: Django N+1 标记为信息不足", "passed": true, "evidence": "Django 条目最终结论明确写'信息不足'，总览表标记为'部分'沉淀，原因写'对话中断、无最终根因'"},
+    {"text": "subquery_optimization_detailed: 有清晰的性能对比", "passed": true, "evidence": "用表格记录了三阶段耗时对比：3s(Seq Scan)→1.5s(INNER JOIN)→300ms(子查询预聚合)"},
+    {"text": "left_join_degradation_explained: LEFT JOIN 退化被正确解释", "passed": true, "evidence": "第一个条目正确解释了 WHERE 对右表过滤导致 LEFT JOIN 退化为 INNER JOIN 的语义逻辑"},
+    {"text": "chinese_output: 输出语言为中文", "passed": true, "evidence": "全文中文"}
+  ],
+  "pass_rate": 1.0
+}

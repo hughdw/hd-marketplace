@@ -1,0 +1,31 @@
+{
+  "eval_id": 1,
+  "eval_name": "docker-volume-uid-mismatch",
+  "prompt": "Docker 容器启动失败排查对话——涉及 volume 挂载 UID 不匹配和容器内 localhost 指向两个独立问题",
+  "assertions": [
+    {
+      "name": "template_compliance",
+      "description": "输出使用结构化模板（包含问题定义、适用场景、最终结论、解决方案等字段）"
+    },
+    {
+      "name": "summary_table",
+      "description": "末尾包含总览表，字段包含编号、问题标题、是否值得沉淀、原因、标签"
+    },
+    {
+      "name": "correct_problem_count",
+      "description": "正确识别出 2 个独立问题：UID 权限问题 和 localhost 网络问题"
+    },
+    {
+      "name": "correction_tracking",
+      "description": "UID 权限问题条目记录了修正过程：USER node 方案失败→UID 概念修正→创建匹配 UID 用户"
+    },
+    {
+      "name": "chinese_output",
+      "description": "输出语言为中文"
+    },
+    {
+      "name": "no_chat_transcript",
+      "description": "没有照抄原对话，而是重写和结构化为自己的语言"
+    }
+  ]
+}

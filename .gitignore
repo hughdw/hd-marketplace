@@ -215,3 +215,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .claude/
+
+# Skill workspaces (exclude generated artifacts)
+workspaces/*/iterations/*/review.html
+workspaces/*/iterations/*/runs/

@@ -1,0 +1,129 @@
+{
+  "metadata": {
+    "skill_name": "knowledge-extract",
+    "skill_path": "plugins/development-tools/skills/knowledge_extract/",
+    "executor_model": "claude-opus-4-8",
+    "analyzer_model": "claude-opus-4-8",
+    "timestamp": "2026-06-25T13:51:37Z",
+    "evals_run": [
+      "docker-volume-uid-mismatch",
+      "typescript-recursive-conditional-type",
+      "postgresql-slow-query-optimization"
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_name": "docker-volume-uid-mismatch",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "time_seconds": 72.8,
+        "tokens": 38337,
+        "assertions": [
+          {"name": "template_compliance", "passed": true},
+          {"name": "summary_table", "passed": true},
+          {"name": "correct_problem_count", "passed": true},
+          {"name": "correction_tracking", "passed": true},
+          {"name": "chinese_output", "passed": true},
+          {"name": "no_chat_transcript", "passed": true}
+        ]
+      },
+      "without_skill": {
+        "pass_rate": 0.667,
+        "time_seconds": 46.9,
+        "tokens": 35726,
+        "assertions": [
+          {"name": "template_compliance", "passed": false},
+          {"name": "summary_table", "passed": false},
+          {"name": "correct_problem_count", "passed": true},
+          {"name": "correction_tracking", "passed": true},
+          {"name": "chinese_output", "passed": true},
+          {"name": "no_chat_transcript", "passed": true}
+        ]
+      }
+    },
+    {
+      "eval_name": "typescript-recursive-conditional-type",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "time_seconds": 80.8,
+        "tokens": 38985,
+        "assertions": [
+          {"name": "template_compliance", "passed": true},
+          {"name": "summary_table", "passed": true},
+          {"name": "three_iterations_tracked", "passed": true},
+          {"name": "final_solution_correct", "passed": true},
+          {"name": "order_requirement_noted", "passed": true},
+          {"name": "chinese_output", "passed": true}
+        ]
+      },
+      "without_skill": {
+        "pass_rate": 0.5,
+        "time_seconds": 41.6,
+        "tokens": 35569,
+        "assertions": [
+          {"name": "template_compliance", "passed": false},
+          {"name": "summary_table", "passed": false},
+          {"name": "three_iterations_tracked", "passed": false},
+          {"name": "final_solution_correct", "passed": true},
+          {"name": "order_requirement_noted", "passed": true},
+          {"name": "chinese_output", "passed": true}
+        ]
+      }
+    },
+    {
+      "eval_name": "postgresql-slow-query-optimization",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "time_seconds": 102.3,
+        "tokens": 39324,
+        "assertions": [
+          {"name": "template_compliance", "passed": true},
+          {"name": "summary_table", "passed": true},
+          {"name": "insufficient_info_marked", "passed": true},
+          {"name": "subquery_optimization_detailed", "passed": true},
+          {"name": "left_join_degradation_explained", "passed": true},
+          {"name": "chinese_output", "passed": true}
+        ]
+      },
+      "without_skill": {
+        "pass_rate": 0.5,
+        "time_seconds": 49.7,
+        "tokens": 35933,
+        "assertions": [
+          {"name": "template_compliance", "passed": false},
+          {"name": "summary_table", "passed": false},
+          {"name": "insufficient_info_marked", "passed": false},
+          {"name": "subquery_optimization_detailed", "passed": true},
+          {"name": "left_join_degradation_explained", "passed": true},
+          {"name": "chinese_output", "passed": true}
+        ]
+      }
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": "100.0%",
+      "pass_rate_std": "0.0%",
+      "time_seconds": "85.3s ± 12.4s",
+      "tokens": "38882 ± 410"
+    },
+    "without_skill": {
+      "pass_rate": "55.6%",
+      "pass_rate_std": "7.9%",
+      "time_seconds": "46.1s ± 3.3s",
+      "tokens": "35743 ± 151"
+    },
+    "delta": {
+      "pass_rate": "+44.4%",
+      "time_seconds": "+39.2s",
+      "tokens": "+3139"
+    }
+  },
+  "notes": [
+    "With-skill runs use ~39s more time and ~3100 more tokens but achieve 44% higher pass rate",
+    "Template compliance and summary table are the key differentiators — without the skill, these are universally missed",
+    "Both with and without skill produce technically accurate content; the skill adds structure and completeness",
+    "Without-skill outputs don't distinguish between verified and unverified/incomplete entries"
+  ]
+}
