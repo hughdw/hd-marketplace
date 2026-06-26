@@ -1,0 +1,46 @@
+{
+  "skill_name": "knowledge-extract",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我总结一下这段对话，提炼关键知识：\n\n用户: Prisma 连接数据库报错了，说连接池不够用。\nClaude: 错误信息是什么？\n用户: 'Error: The postgres connection pool has reached its maximum size' 我用的就是默认配置。\nClaude: Prisma 默认的连接池大小是 10。你目前有多少个并发连接？\n用户: 我们用的是 serverless 函数，每次请求都新建连接。高峰期大概 30-40 个函数同时运行。\nClaude: 问题找到了。每个连接池实例默认 10 个连接，而 30-40 个并发请求会快速枯竭连接池。建议的解决方案：\n1. 在 DATABASE_URL 中添加 connection_limit 参数：`postgresql://user:pass@host/db?connection_limit=5`\n2. 如果是 Vercel 上部署，使用 `@prisma/adapter-pg-serverless` 替代标准 Prisma Client\n3. 启用连接复用，使用 Prisma 的 `pool` 配置\n\n用户: 那我用 connection_limit 的话，每个函数实例会创建独立的连接池吗？\nClaude: 对，serverless 环境下每个函数实例都有自己的连接池。所以实际总连接数 = 函数实例数 × connection_limit。建议 connection_limit 设置在 3-5，避免耗尽数据库连接。同时配合 `pgbouncer` 做数据库连接池的外部管理。\n\n用户: pgbouncer 要怎么配？\nClaude: 需要安装 pgbouncer，然后在 DATABASE_URL 指向 pgbouncer 的端口（通常是 6432），然后在 Prisma schema 中设置 `connection_pool` 配置：`pool { max: 10 }`。另外注意 pgbouncer 需要设置 `pool_mode = transaction`，因为 Prisma 使用事务。",
+      "expected_output": "以知识条目形式提炼对话中的关键结论，包含 Prisma 连接池问题分析、serverless 环境连接池配置、connection_limit 参数使用、pgbouncer 配置等条目",
+      "files": [],
+      "expectations": [
+        "输出条目均为有价值的知识内容，无凑数或重复条目",
+        "每个条目都使用要求的模板格式（问题标题、问题定义、适用场景、最终结论、解决方案、关键推理/修正点、注意事项、标签）",
+        "至少有一个条目标题包含 'Prisma' 或 '连接池' 相关词汇",
+        "至少有一个条目的解决方案包含 'connection_limit' 或 'pgbouncer' 配置说明",
+        "末尾包含总览表",
+        "输出的主要语言为中文"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "帮我总结一下这段对话，提炼关键知识：\n\n用户: Next.js 部署到 Vercel 后，我的 API 路由报 504 超时。\nClaude: 检查一下你的 API 路由中是否有长时间运行的操作？\n用户: 有一个 GraphQL 查询会 join 多个表，数据量大概 10MB。在本地跑没问题。\nClaude: Vercel Serverless Functions 的最大执行时间是 60 秒（Pro 计划），但 10MB 的数据可能不是执行时间的问题。让我看看你的 API 路由代码。\n用户: \n```ts\nexport async function GET(request: NextRequest) {\n  const result = await prisma.$queryRaw`SELECT * FROM orders JOIN order_items ON ...`\n  return NextResponse.json(result)\n}\n```\nClaude: 问题可能在于 Prisma 在冷启动时初始化。建议：\n1. 使用 `@vercel/postgres` 代替直接 Prisma 连接\n2. 或者将 Prisma 客户端实例化为全局单例，避免每次请求重新初始化\n3. 对于大数据量查询，使用分页或流式响应\n\n用户: 全局单例怎么写？\nClaude: \n```ts\nconst globalForPrisma = globalThis as unknown as {\n  prisma: PrismaClient | undefined\n}\n\nexport const prisma = globalForPrisma.prisma ?? new PrismaClient()\n\nif (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma\n```\n\n用户: 这个我用了，但还是慢。4MB 的 JSON 要 45 秒。\nClaude: 那问题出在网络传输上。Serverless 函数和数据库之间的延迟。考虑：\n1. 数据库和 Vercel 在同一个区域（region）\n2. 使用 Edge Config 或 Vercel KV 做缓存\n3. 如果数据不需要实时，使用 ISR 在构建时生成\n\n用户: Region 不一致！我的数据库在 us-east-1，Vercel 默认在 us-west-1。\nClaude: 解决方案：在 vercel.json 中指定项目 region：\n```json\n{\n  \"functions\": {\n    \"app/api/**/*.ts\": {\n      \"region\": \"iad1\"\n    }\n  }\n}\n```\n这样函数和数据库在同一 region，延迟大大降低。",
+      "expected_output": "以知识条目形式提炼对话中的关键结论，包含 Vercel Serverless 504 问题排查、Prisma 全局单例、region 一致性等条目",
+      "files": [],
+      "expectations": [
+        "输出至少包含 2 个知识条目",
+        "每个条目都使用要求的模板格式",
+        "至少有一个条目的最终结论或解决方案中包含 '全局单例' 或 'globalForPrisma'",
+        "至少有一个条目涉及 Vercel 或 Serverless 相关优化",
+        "末尾包含总览表"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "帮我总结一下这段对话，提炼关键知识：\n\n用户: 我在用 TypeScript 构建一个事件系统，类型推导一直报错。\nClaude: 请贴一下代码。\n用户:\n```ts\ninterface EventMap {\n  userCreated: { id: string; name: string }\n  orderPlaced: { orderId: string; amount: number }\n}\n\nclass EventBus {\n  private handlers: Map<string, Function[]> = new Map()\n\n  on(event: string, handler: Function) {\n    // ...\n  }\n\n  emit(event: string, data: unknown) {\n    // ...\n  }\n}\n```\n我想让 `on` 和 `emit` 能根据 `event` 参数自动推导 `data` 的类型。\nClaude: 你需要使用泛型和映射类型。方案如下：\n```ts\nclass EventBus<E extends Record<string, object>> {\n  private handlers = new Map<keyof E, Set<(data: E[keyof E]) => void>>()\n\n  on<K extends keyof E>(event: K, handler: (data: E[K]) => void): void {\n    // ...\n  }\n\n  emit<K extends keyof E>(event: K, data: E[K]): void {\n    // ...\n  }\n}\n```\n但这里 `handlers` 的 Map 值类型用了 `E[keyof E]`，会导致类型丢失。\n\n用户: 对，那我存的时候知道类型，取出来的时候类型就丢了。\nClaude: 更精确的方案是用辅助类型：\n```ts\ntype HandlerMap<E> = {\n  [K in keyof E]: Set<(data: E[K]) => void>\n}\n\nclass EventBus<E extends Record<string, object>> {\n  private handlers = new Map<keyof E, any>() as HandlerMap<E>\n\n  on<K extends keyof E>(event: K, handler: (data: E[K]) => void): void {\n    if (!this.handlers[event]) {\n      (this.handlers as any)[event] = new Set()\n    }\n    (this.handlers[event] as Set<(data: E[K]) => void>).add(handler)\n  }\n\n  emit<K extends keyof E>(event: K, data: E[K]): void {\n    const handlers = this.handlers[event] as Set<(data: E[K]) => void>\n    handlers.forEach(h => h(data))\n  }\n}\n```\n\n用户: 这用起来有点别扭，有替代方案吗？\nClaude: 另一个选择是使用函数工厂模式：\n```ts\nfunction createTypedEventBus<E extends Record<string, object>>() {\n  const handlers = new Map<string, Set<Function>>()\n  return {\n    on<K extends keyof E>(event: K, handler: (data: E[K]) => void) {\n      if (!handlers.has(event as string)) {\n        handlers.set(event as string, new Set())\n      }\n      handlers.get(event as string)!.add(handler)\n    },\n    emit<K extends keyof E>(event: K, data: E[K]) {\n      const h = handlers.get(event as string)\n      if (h) h.forEach(fn => fn(data))\n    }\n  }\n}\n```\n这种方式用 Map<string, Set<Function>> 运行时存数据，用泛型在编译时做类型检查，两者各司其职。\n\n用户: 那这种函数工厂和 class 方式比，哪个更好？\nClaude: 函数工厂模式更简洁，不需要类型断言（as），但缺点是每次调用 createTypedEventBus 都创建一个新对象，没有 class 的 prototype 共享。如果事件总线是全局单例，两者区别不大。如果创建多个实例，class 方式更节省内存。",
+      "expected_output": "以知识条目形式提炼 TypeScript 事件系统类型推导的关键技术方案",
+      "files": [],
+      "expectations": [
+        "输出至少包含 2 个知识条目",
+        "每个条目都使用要求的模板格式",
+        "至少有一个条目标题涉及 'TypeScript' 或 '事件系统' 或 '类型推导'",
+        "至少有一个条目的解决方案包含 TypeScript 泛型或映射类型代码示例",
+        "条目内容应区分不同方案（class 方式 vs 函数工厂方式），并说明各自的优缺点",
+        "末尾包含总览表"
+      ]
+    }
+  ]
+}
