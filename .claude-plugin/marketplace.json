@@ -8,6 +8,10 @@
     {
       "name": "development-tools",
       "source": "./plugins/development-tools"
+    },
+    {
+      "name": "automated-writing",
+      "source": "./plugins/automated-writing"
     }
   ]
 }
