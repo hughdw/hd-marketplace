@@ -6,8 +6,8 @@
   },
   "plugins": [
     {
-      "name": "development-tools",
-      "source": "./plugins/development-tools"
+      "name": "toolkit",
+      "source": "./plugins/toolkit"
     },
     {
       "name": "automated-writing",

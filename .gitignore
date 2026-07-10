@@ -219,4 +219,4 @@ __marimo__/
 # Skill workspaces (exclude generated artifacts)
 workspaces/*/iterations/*/review.html
 workspaces/*/iterations/*/runs/
-plugins/development-tools/skills/*-workspace/
+plugins/*/skills/*-workspace/
