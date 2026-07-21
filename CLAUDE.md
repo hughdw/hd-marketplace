@@ -43,3 +43,4 @@ plugins/
 - `.claude/`位于`.gitignore`中——其中的配置仅限本地使用，不会被提交
 - `.claude/commands/`中的命令镜像插件命令，在开发期间作为仓库级别的默认值
 - `plugins/*/agents/`、`hooks/`和`skills/`目录仅作为框架存在，目前没有活跃内容
+-
