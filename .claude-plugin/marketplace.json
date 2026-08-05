@@ -12,6 +12,10 @@
     {
       "name": "automated-writing",
       "source": "./plugins/automated-writing"
+    },
+    {
+      "name": "bmad-aid",
+      "source": "./plugins/bmad-aid"
     }
   ]
 }
