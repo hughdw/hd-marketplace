@@ -1,0 +1,21 @@
+{
+  "skill_name": "condense-knowledge",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "这份 extract-knowledge 提炼的知识文档太长了，帮我精简一下：plugins/toolkit/skills/extract-knowledge-workspace/live-test/outputs/knowledge-extract-output.md",
+      "expected_output": "输出紧凑模板精简版：每个条目包含问题/结论/步骤/注意/标签，删除总览表和过程性叙述，代码与参数完整保留，整体压缩约 60-70%",
+      "files": [
+        "plugins/toolkit/skills/extract-knowledge-workspace/live-test/outputs/knowledge-extract-output.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "把这份知识提炼结果压缩成速查版，我要贴到团队 wiki 上：plugins/toolkit/skills/extract-knowledge-workspace/iteration-1/eval-1/with_skill/run-1/outputs/knowledge-extract-output.md",
+      "expected_output": "输出紧凑模板精简版：Prisma Serverless 连接池等条目保留核心结论与可执行步骤，connection_limit、PgBouncer 等参数完整，删除总览表",
+      "files": [
+        "plugins/toolkit/skills/extract-knowledge-workspace/iteration-1/eval-1/with_skill/run-1/outputs/knowledge-extract-output.md"
+      ]
+    }
+  ]
+}
