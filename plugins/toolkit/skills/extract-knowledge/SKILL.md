@@ -1,5 +1,5 @@
 ---
-name: knowledge-extract
+name: extract-knowledge
 description: >
   用于从编码助手对话中提取结构化知识。当你完成一轮技术对话（调试、排错、方案讨论）后，把其中有复用价值的结论萃取出来——筛掉试错与猜测，只保留最终有效的方案、排查路径和经验，输出为 FAQ、知识库条目或 wiki 文档。支持 Claude Code、Cursor、Copilot 等工具的对话记录和 transcript。
 ---
