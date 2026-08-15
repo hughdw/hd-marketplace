@@ -14,8 +14,8 @@
       "source": "./plugins/automated-writing"
     },
     {
-      "name": "bmad-aid",
-      "source": "./plugins/bmad-aid"
+      "name": "bmad-buddy",
+      "source": "./plugins/bmad-buddy"
     }
   ]
 }
