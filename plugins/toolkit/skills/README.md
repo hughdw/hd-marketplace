@@ -106,4 +106,3 @@ skill/
 | [extract-knowledge](./extract-knowledge/) | `skills/extract-knowledge/` | 对话知识提炼，可选调用 knowledge-save 保存 |
 | [knowledge-save](./knowledge-save/) | `skills/knowledge-save/` | 将知识提炼结果保存到本地文件 |
 | [skill-explainer](./skill-explainer/) | `skills/skill-explainer/` | 详细介绍指定 skill 的结构化中文说明 |
-| [diff-translator](./diff-translator/) | `skills/diff-translator/` | 逐行翻译 git diff 中的文档/文本变更，对话内原文/译文对照 |
