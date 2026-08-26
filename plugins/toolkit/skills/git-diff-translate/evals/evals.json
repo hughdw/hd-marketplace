@@ -20,6 +20,16 @@
         "将 app start/app serve 标为命令变更而非翻译或臆测其效果。",
         "跳过 src/main.ts，并明确说明它是源代码而非文档/自然语言文本。"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "请逐行译成中文，解读下面的 git diff：\n\n```diff\ndiff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n@@ -1,2 +1,2 @@\n-Install the package first.\n+Install the package before running it.\ndiff --git a/docs/guide.md b/docs/guide.md\n--- a/docs/guide.md\n+++ b/docs/guide.md\n@@ -4 +4 @@ ## Start\n-Run `app start`.\n+Run `app serve`.\n@@ -12 +12 @@ ## Stop\n-Use Ctrl+C.\n+Use Control+C.\ndiff --git a/assets/logo.png b/assets/logo.png\nindex 1111111..2222222 100644\nBinary files a/assets/logo.png and b/assets/logo.png differ\n```",
+      "files": [],
+      "expectations": [
+        "按 README.md 与 docs/guide.md 的文件和 hunk 顺序输出；每个 hunk 恰有一个小结。",
+        "在全部文件 H2 之后使用 `## 本次概览`，而不是将概览置于最后一个文件标题下。",
+        "将 assets/logo.png 列为跳过的二进制文件及其 Git 文件级变化，但不为它输出文件 H2、hunk 或逐行翻译。"
+      ]
     }
   ]
 }
